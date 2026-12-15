@@ -1,0 +1,20 @@
+{
+	"required": true,
+	"package": "fr.kazotaruu.wyntouch.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"MinecraftMixin",
+		"PlayerTabOverlayMixin",
+		"ClientPacketMixin",
+		"ContainerScreenMixin",
+		"AbstractContainerScreenMixin",
+		"SlotAccess",
+		"SlotWidgetMixin",
+		"MouseHandlerMixin",
+		"ScreenZoomMixin",
+		"GuiExtractorMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "wyntouch",
+	"version": "${version}",
+	"name": "WynTouch",
+	"description": "Sur les serveurs RunesTales : la touche d'inventaire ouvre /inventaire, et deux touches reglables ouvrent le coffre de l'Ender et le sac. Accroupi ou en creatif : inventaire vanilla.",
+	"authors": ["Kazotaruu"],
+	"license": "All-Rights-Reserved",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["fr.kazotaruu.wyntouch.WynTouch"]
+	},
+	"mixins": ["wyntouch.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
