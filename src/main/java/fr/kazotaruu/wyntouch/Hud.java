@@ -95,6 +95,9 @@ public final class Hud {
                 if (column.contains(module)) {
                     columnY += h + GAP;
                 }
+            } else if (module instanceof StatsModule) {
+                x = 4;
+                y = 22;
             } else if (module instanceof SpotifyModule) {
                 x = screenW - w - 4;
                 y = 4;

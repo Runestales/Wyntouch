@@ -100,6 +100,7 @@ public final class WynTouch implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(QuestsPayload.TYPE, (payload, context) -> QuestBoard.read(payload.text()));
         QuestBoard.register();
         Hud.add(new FpsModule());
+        Hud.add(new StatsModule());
         Hud.add(new SpotifyModule());
         Hud.register();
         Figures.register();
@@ -160,6 +161,7 @@ public final class WynTouch implements ClientModInitializer {
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             Mannequin.set(false);
             QuestBoard.clear();
+            StatsModule.clear();
             ContainerSkin.clear();
             command = null;
             remoteRange = 0;
