@@ -605,7 +605,25 @@ public final class ContainerSkin {
         inset(g, mx, ARMOR_Y[3], 120, 40);
         float max = player.getMaxHealth();
         g.text(font, "Vie", mx + 6, ARMOR_Y[3] + 5, MUTED, false);
-        String health = hearts(player.getHealth()) + " / " + hearts(max);
+        // Le serveur met dans l'objet de la case 6 la vie reelle (le client la voit ramenee a 20) et les stats du joueur :
+        // lore = [armure, "Vie x / y", puis une ligne par stat]. Sans lui (autre serveur), la vie du client.
+        String serverHealth = null;
+        java.util.List<String> stats = new java.util.ArrayList<>();
+        if (menu.slots.size() > 6) {
+            ItemStack info = menu.slots.get(6).getItem();
+            var lore = is(info, "red_dye") ? info.get(net.minecraft.core.component.DataComponents.LORE) : null;
+            if (lore != null) {
+                for (int i = 1; i < lore.lines().size(); i++) {
+                    String line = lore.lines().get(i).getString();
+                    if (line.startsWith("Vie ")) {
+                        serverHealth = line.substring(4);
+                    } else {
+                        stats.add(line);
+                    }
+                }
+            }
+        }
+        String health = serverHealth != null ? serverHealth : hearts(player.getHealth()) + " / " + hearts(max);
         g.text(font, health, mx + 114 - font.width(health), ARMOR_Y[3] + 5, WHITE, false);
         g.fill(mx + 5, ARMOR_Y[3] + 21, mx + 115, ARMOR_Y[3] + 31, OUTLINE);
         g.fill(mx + 6, ARMOR_Y[3] + 22, mx + 114, ARMOR_Y[3] + 30, INSET);
@@ -616,6 +634,9 @@ public final class ContainerSkin {
         double toughness = player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS);
         g.text(font, "Armure " + player.getArmorValue(), mx + 128, ARMOR_Y[1] + 6, TEXT, false);
         g.text(font, "Robust. " + (int) Math.round(toughness), mx + 128, ARMOR_Y[1] + 18, TEXT, false);
+        for (int i = 0; i < stats.size() && i < 6; i++) {
+            g.text(font, stats.get(i), mx + 128, ARMOR_Y[1] + 34 + i * 12, TEXT, false);
+        }
     }
 
     private static String hearts(float points) {
