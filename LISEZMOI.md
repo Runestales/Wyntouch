@@ -47,3 +47,14 @@ Sur le panneau d'armure, le mod affiche la vie réelle et les stats envoyées pa
 réduction, agilité, vitesse). Le serveur les place dans le texte de description de l'objet de la case 6 du conteneur : première
 ligne = armure, ligne « Vie x / y » (points de vie réels, le client ne voit que la vie ramenée à 20), puis une ligne par stat.
 Sans cet objet (autre serveur), le mod garde la vie du client et n'affiche que l'armure.
+
+## Quêtes de métiers et stats du profil à l'écran
+
+Le serveur ajoute deux choses au texte des quêtes (canal `wyntouch:quests`) :
+
+- un tableau `board metiers` : les quêtes de niveau ou de prestige des métiers du joueur, avec leur progression. Il s'affiche
+  avec les autres tableaux de quêtes (même réglages, empilé du même côté) ;
+- des lignes `stat nom valeur` : le module « Stats du profil » (niveau, vie, attaque, défense, agilité, vitesse). Il se place
+  par défaut sous le compteur FPS ; `/modmenueditor` permet de le déplacer ou de le masquer.
+
+Un serveur qui n'envoie rien de tout cela n'affiche rien de plus.

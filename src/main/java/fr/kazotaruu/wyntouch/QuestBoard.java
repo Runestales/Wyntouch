@@ -42,6 +42,7 @@ public final class QuestBoard implements HudModule {
     private static final QuestBoard MAIN = new QuestBoard("principal", "Quêtes principales");
     private static final QuestBoard SIDE = new QuestBoard("secondaire", "Quêtes secondaires");
     private static final QuestBoard DAILY = new QuestBoard("journalier", "Quêtes journalières");
+    private static final QuestBoard JOBS = new QuestBoard("metiers", "Quêtes de métiers");
 
     private final String id;
     private final String label;
@@ -57,6 +58,7 @@ public final class QuestBoard implements HudModule {
         Hud.add(MAIN);
         Hud.add(SIDE);
         Hud.add(DAILY);
+        Hud.add(JOBS);
     }
 
     /** Oublie les quetes (deconnexion). */
@@ -64,6 +66,7 @@ public final class QuestBoard implements HudModule {
         MAIN.board = EMPTY;
         SIDE.board = EMPTY;
         DAILY.board = EMPTY;
+        JOBS.board = EMPTY;
     }
 
     /**
@@ -79,8 +82,14 @@ public final class QuestBoard implements HudModule {
         int rest = 0;
         Board side = EMPTY;
         Board daily = EMPTY;
+        Board jobs = EMPTY;
+        List<StatsModule.Row> stats = new ArrayList<>();
         for (int i = 1; i <= lines.length; i++) {
             String[] part = i < lines.length ? lines[i].split("\t", -1) : null;
+            if (part != null && part[0].equals("stat") && part.length > 2) {
+                stats.add(new StatsModule.Row(part[1], part[2]));
+                continue;
+            }
             if (part == null || part[0].equals("board") && part.length > 2) {
                 Board done = new Board(title, List.copyOf(found), rest);
                 if (target == MAIN) {
@@ -89,9 +98,11 @@ public final class QuestBoard implements HudModule {
                     side = done;
                 } else if (target == DAILY) {
                     daily = done;
+                } else if (target == JOBS) {
+                    jobs = done;
                 }
                 if (part != null) {
-                    target = part[1].equals("secondaire") ? SIDE : part[1].equals("journalier") ? DAILY : null;
+                    target = part[1].equals("secondaire") ? SIDE : part[1].equals("journalier") ? DAILY : part[1].equals("metiers") ? JOBS : null;
                     title = part[2];
                     found = new ArrayList<>();
                     rest = 0;
@@ -110,6 +121,8 @@ public final class QuestBoard implements HudModule {
         }
         SIDE.board = side;
         DAILY.board = daily;
+        JOBS.board = jobs;
+        StatsModule.set(stats);
     }
 
     @Override
@@ -161,7 +174,7 @@ public final class QuestBoard implements HudModule {
     private int layout(GuiGraphicsExtractor g, Board current, Font font, int x, int y, int width) {
         int inner = width - 12;
         // Journalieres : le nom dit deja tout, la description n'est montree qu'en « tout detaille ».
-        int details = this == DAILY && WynConfig.questDetails() < 2 ? 0 : WynConfig.questDetails();
+        int details = (this == DAILY || this == JOBS) && WynConfig.questDetails() < 2 ? 0 : WynConfig.questDetails();
         int top = y;
         // Fenetre : on mesure d'abord (hauteur), le fond est pose avant le contenu.
         int h;
