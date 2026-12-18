@@ -40,3 +40,10 @@ Réglages dans `config/wyntouch.json` (relu à chaud, valeurs ajoutées automati
 
 Le clic molette sur une machine du plugin Machines (meuble Nexo, épouvantail…) hors de portée ouvre son menu : si aucun
 bloc n'est à portée, le mod demande au serveur ce qui est visé (bloc, meuble ou machine).
+
+## Stats du joueur dans /inventaire
+
+Sur le panneau d'armure, le mod affiche la vie réelle et les stats envoyées par le serveur (niveau, attaque, défense,
+réduction, agilité, vitesse). Le serveur les place dans le texte de description de l'objet de la case 6 du conteneur : première
+ligne = armure, ligne « Vie x / y » (points de vie réels, le client ne voit que la vie ramenée à 20), puis une ligne par stat.
+Sans cet objet (autre serveur), le mod garde la vie du client et n'affiche que l'armure.
